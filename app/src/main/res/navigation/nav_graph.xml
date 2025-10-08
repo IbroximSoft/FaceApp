@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="uz.ibrohim.faceapp.HomeFragment"
+        android:label="Bosh sahifa"
+        tools:layout="@layout/fragment_home">
+
+        <!-- Ro'yxatdan o'tish: Endi RegisterFaceCameraFragmentga yo'naltiriladi -->
+        <action
+            android:id="@+id/action_home_to_register"
+            app:destination="@id/registerFaceCameraFragment" />
+
+        <!-- Yuzni aniqlash (scan qilish) -->
+        <action
+            android:id="@+id/action_home_to_faceCamera"
+            app:destination="@id/faceCameraFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFaceCameraFragment"
+        android:name="uz.ibrohim.faceapp.RegisterFaceCameraFragment"
+        android:label="Ro'yxatdan o‘tish (kamera)"
+        tools:layout="@layout/fragment_register_face_camera" />
+
+    <fragment
+        android:id="@+id/faceCameraFragment"
+        android:name="uz.ibrohim.faceapp.FaceCameraFragment"
+        android:label="Yuzni aniqlash"
+        tools:layout="@layout/fragment_face_camera" />
+</navigation>
